@@ -1,0 +1,42 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+    <input type="text" id="todo-input" placeholder="Enter a todo item">
+    <input type="date" id="todo-date" placeholder="Enter a todo date">
+    <button onclick="add()">Add Todo</button>
+    
+    <table id="todo-list">
+        <tr>
+            <th>Todo Item</th>
+            <th>Date</th>
+            <th>Action</th>
+    </table>
+
+    <script>
+
+        function add(){
+            let a = document.getElementById("todo-input").value;
+            let b = document.getElementById("todo-date").value;
+            document.getElementById("todo-list").innerHTML += `
+               <tr>
+                <td>${a}</td>
+                <td>${b}</td>
+                <td><button onclick="remove(this)">remove</button></td>
+                </tr>`;
+
+            document.getElementById("todo-input").value = "";
+            document.getElementById("todo-date").value = "";
+        }
+
+        function remove(button){
+            button.parentElement.parentElement.remove();
+        }
+   
+    </script>
+</body>
+</html>

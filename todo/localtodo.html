@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+input[type="text"],
+input[type="date"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+td button {
+    background-color: #dc3545;
+}
+
+td button:hover {
+    background-color: #b02a37;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+    </style>
+</head>
+<body>
+
+    <h2>Todo App</h2>
+
+    <input type="text" id="todo-input" placeholder="Enter Todo">
+    <input type="date" id="todo-date">
+    <button onclick="add()">Add Todo</button>
+
+    <table border="1" id="todo-list" style="width:100%; margin-top:20px;">
+    </table>
+
+    <script>
+
+        function showTodos() {
+
+            let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+            document.getElementById("todo-list").innerHTML = `
+            <tr>
+                <th>Todo Item</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            `;
+
+            for(let i = 0; i < todos.length; i++) {
+
+                document.getElementById("todo-list").innerHTML += `
+                <tr>
+                    <td>${todos[i].item}</td>
+                    <td>${todos[i].date}</td>
+                    <td>
+                        <button onclick="deleteTodo(${i})">
+                            Remove
+                        </button>
+                    </td>
+                </tr>
+                `;
+            }
+        }
+
+
+
+
+        function add() {
+
+            let a = document.getElementById("todo-input").value;
+            let b = document.getElementById("todo-date").value;
+
+            if(a === "" || b === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            let obj = {
+                item: a,
+                date: b
+            };
+
+            let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+            todos.push(obj);
+
+            localStorage.setItem("todos", JSON.stringify(todos));
+
+            document.getElementById("todo-input").value = "";
+            document.getElementById("todo-date").value = "";
+
+            showTodos();
+        }
+
+
+
+        function deleteTodo(index) {
+
+            let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+            todos.splice(index, 1);
+
+            localStorage.setItem("todos", JSON.stringify(todos));
+
+            showTodos();
+        }
+
+
+        showTodos();
+
+    </script>
+
+</body>
+</html>
